@@ -1,0 +1,13 @@
+.headerImage {
+  color: #808080;
+  bottom: -90px;
+  left: -35px;
+  position: absolute;
+}
+
+.titleContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+

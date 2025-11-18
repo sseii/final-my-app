@@ -1,0 +1,25 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #FFFFFF;
+}
+
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.container {
+  padding: 0 20px 28px 20px;
+}
+
+.body {
+  font-size: 14px;
+  line-height: 22px;
+  color: #1F2937;
+  white-space: pre-line;
+  margin: 0;
+}
+

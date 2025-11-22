@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  Int                  @id @default(autoincrement())
+  email               String               @unique
+  password            String
+  nickname            String
+  birthdate           String?
+  gender              String?
+  phone String?
+  residence String?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  friendOf            Friendship[]         @relation("FriendUsers")
+  friendships         Friendship[]         @relation("UserFriends")
+  manualFriends       ManualFriend[]
+  relationshipTargets RelationshipReport[] @relation("ReportTarget")
+  relationshipReports RelationshipReport[] @relation("ReportOwner")
+  weeklyReports       WeeklyReport[]
+}
+
+model Friendship {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  friendId  Int
+  status    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  friend    User     @relation("FriendUsers", fields: [friendId], references: [id])
+  user      User     @relation("UserFriends", fields: [userId], references: [id])
+
+  @@unique([userId, friendId])
+}
+
+model ManualFriend {
+  id        Int      @id @default(autoincrement())
+  ownerId   Int
+  name      String
+  nickname  String?
+  gender    String?
+  birthdate String?
+  memo      String?
+  createdAt DateTime @default(now())
+  owner     User     @relation(fields: [ownerId], references: [id])
+}
+
+model RelationshipReport {
+  id            Int      @id @default(autoincrement())
+  ownerId       Int
+  targetId      Int
+  originalScore Float?
+  finalScore    Float?
+  stressScore   Float?
+  summary       String
+  details       Json?
+  createdAt     DateTime @default(now())
+  target        User     @relation("ReportTarget", fields: [targetId], references: [id])
+  owner         User     @relation("ReportOwner", fields: [ownerId], references: [id])
+}
+
+model WeeklyReport {
+  id        Int      @id @default(autoincrement())
+  ownerId   Int
+  weekStart DateTime
+  weekEnd   DateTime
+  summary   String
+  stats     Json?
+  createdAt DateTime @default(now())
+  owner     User     @relation(fields: [ownerId], references: [id])
+}
+
+model Attendance {
+  id        Int      @id @default(autoincrement())
+  ownerId   Int
+  date      DateTime
+  createdAt DateTime @default(now())
+
+  owner     User     @relation(fields: [ownerId], references: [id])
+
+  @@unique([ownerId, date])
+}
